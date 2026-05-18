@@ -39,6 +39,7 @@ enum RoleType
     SYSTEM,
     ASSISTANT,
     USER,
+    TOOL,
 };
 
 enum ContentType
@@ -56,6 +57,9 @@ struct Content
     std::string data;
     int num_media = 0;        // 多模态数量
     int num_media_tokens = 0; // 多模态token pad数量
+    std::string tool_call_id; // for TOOL role messages (OpenAI tool_call_id)
+    std::string name;         // for TOOL role messages (function name)
+    std::string function_arguments; // for ASSISTANT tool call messages (pre-formatted JSON)
 };
 
 class BaseTokenizer

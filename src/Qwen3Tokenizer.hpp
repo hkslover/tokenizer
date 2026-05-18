@@ -96,9 +96,16 @@ public:
                          << content.data << "<|im_end|>\n";
                 }
             }
+            else if (content.role == TOOL)
+            {
+                // Format: <|im_start|>tool\n<|tool_call|>{data}<|/tool_call|><|im_end|>\n
+                text << "<|im_start|>tool\n<|tool_call|>"
+                     << content.data << "<|/tool_call|><|im_end|>\n";
+            }
         }
 
-        if (contents.size() > 0 && contents.back().role == USER && add_generation_prompt)
+        if (contents.size() > 0 && add_generation_prompt &&
+            (contents.back().role == USER || contents.back().role == TOOL))
         {
             text << "<|im_start|>assistant\n";
         }
