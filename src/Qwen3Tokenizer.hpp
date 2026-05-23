@@ -98,9 +98,10 @@ public:
             }
             else if (content.role == TOOL)
             {
-                // Format: <|im_start|>tool\n<|tool_call|>{data}<|/tool_call|><|im_end|>\n
-                text << "<|im_start|>tool\n<|tool_call|>"
-                     << content.data << "<|/tool_call|><|im_end|>\n";
+                // Qwen3.5 official tool-result format wraps tool output in
+                // a user turn as <tool_response>...</tool_response>.
+                text << "<|im_start|>user\n<tool_response>\n"
+                     << content.data << "\n</tool_response><|im_end|>\n";
             }
         }
 
